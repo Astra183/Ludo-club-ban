@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ludo Club - BAN</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); /* Deep Gaming Purple/Blue */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* --- Login Card (Initial View) --- */
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            width: 320px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #ff00cc, #333399);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.6);
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 5px;
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        /* Single Input Field */
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 45px 15px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #ff00cc;
+            box-shadow: 0 0 15px rgba(255, 0, 204, 0.3);
+        }
+
+        .icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #ff00cc, #333399);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 0, 204, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Advanced Terminal (Hidden Initially) --- */
+        .terminal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 20;
+            display: none; /* Hidden */
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            color: #0f0; /* Hacker Green */
+            overflow-y: auto;
+        }
+
+        .terminal-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .line {
+            margin-bottom: 5px;
+            font-size: 16px;
+            opacity: 0; /* Fade in effect */
+            animation: fadeIn 0.2s forwards;
+        }
+
+        .highlight { color: #fff; font-weight: bold; }
+        .error { color: #ff3333; }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* --- Success Screen (Hidden Initially) --- */
+        .success-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 30;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .check-icon {
+            font-size: 80px;
+            color: #00ff00;
+            margin-bottom: 20px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .success-text h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .success-text p {
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 1. Login Card -->
+    <div class="login-card" id="loginCard">
+        <div class="logo">
+            <i class="fas fa-dice"></i>
+        </div>
+        <h2>Ludo Club</h2>
+        <p class="subtitle">Enter Target ID to continue</p>
+
+        <form onsubmit="startHack(event)">
+            <!-- Sirf Username Input -->
+            <div class="input-group">
+                <input type="text" id="usernameInput" placeholder="Username" required>
+                <i class="fas fa-user icon"></i>
+            </div>
+
+            <button type="submit" class="btn-login">BAN NOW</button>
+        </form>
+    </div>
+
+    <!-- 2. Advanced Terminal Overlay -->
+    <div class="terminal-overlay" id="terminal">
+        <div class="terminal-content" id="terminalText"></div>
+    </div>
+
+    <!-- 3. Success Screen -->
+    <div class="success-screen" id="successScreen">
+        <i class="fas fa-check-circle check-icon"></i>
+        <div class="success-text">
+            <h1>Account BANNED</h1>
+            <p>An error occured!</p>
+        </div>
+    </div>
+
+    <script>
+        function startHack(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('usernameInput').value;
+            const loginCard = document.getElementById('loginCard');
+            const terminal = document.getElementById('terminal');
+            const termText = document.getElementById('terminalText');
+            const successScreen = document.getElementById('successScreen');
+
+            // Step 1: Hide Login, Show Terminal
+            loginCard.style.display = 'none';
+            terminal.style.display = 'block';
+
+            // Fake Data Arrays for realism
+            const steps = [
+                { text: "> Initializing Ludo Protocol v4.2...", delay: 5000 },
+                { text: "> Connecting to Server IP: 192.168.X.X...", delay: 1000 },
+                { text: `> Target User: <span class='highlight'>${username}</span>`, delay: 1000 },
+                { text: "> Fetching Hash Keys...", delay: 600 },
+                { text: "Verifying Credentials...", delay: 800 },
+                { text: "<span class='error'>Warning: Low Latency Detected</span>", delay: 2000 },
+                { text: "> Bypassing Firewall... [SUCCESS]", delay: 1200 },
+                { text: "> Extracting Account Data...", delay: 900 },
+                { text: "Compiling New Account Profile...", delay: 3500 },
+                { text: "<span class='highlight'>Account Reported Complete!</span>", delay: 1000 }
+            ];
+
+            let currentStep = 0;
+
+            function runTerminal() {
+                if (currentStep < steps.length) {
+                    const step = steps[currentStep];
+                    const line = document.createElement('div');
+                    line.className = 'line';
+                    line.innerHTML = step.text;
+                    
+                    // Append to terminal
+                    termText.appendChild(line);
+                    
+                    // Auto scroll to bottom
+                    window.scrollTo(0, document.body.scrollHeight);
+
+                    currentStep++;
+                    setTimeout(runTerminal, step.delay);
+                } else {
+                    // Step 4: Show Success Screen
+                    setTimeout(() => {
+                        terminal.style.display = 'none';
+                        successScreen.style.display = 'flex';
+                        
+                        // Optional: Redirect or close after a few seconds
+                        // setTimeout(() => window.location.href = "https://google.com", 3000);
+                    }, 1000);
+                }
+            }
+
+            runTerminal();
+        }
+    </script>
+
+</body>
+</html>
